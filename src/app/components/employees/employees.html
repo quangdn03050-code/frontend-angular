@@ -1,0 +1,79 @@
+<div class="container py-4">
+  <h3 class="mb-3">Quản lý Nhân viên (Node.js)</h3>
+
+  @if (errorMsg) {
+    <div class="alert alert-danger">{{ errorMsg }}</div>
+  }
+
+  <div class="card card-body mb-4">
+    <div class="row g-2">
+      <div class="col-md-3">
+        <input class="form-control" placeholder="Họ tên" [(ngModel)]="form.name" />
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" placeholder="Chức vụ" [(ngModel)]="form.role" />
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" placeholder="SĐT" [(ngModel)]="form.phone" />
+      </div>
+      <div class="col-md-2">
+        <input type="number" class="form-control" placeholder="Lương" [(ngModel)]="form.salary" />
+      </div>
+      <div class="col-md-2 d-flex gap-1">
+        <button class="btn btn-primary w-100" (click)="save()">
+          {{ editingId ? 'Cập nhật' : 'Thêm' }}
+        </button>
+        @if (editingId) {
+          <button class="btn btn-secondary" (click)="reset()">Hủy</button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+  <div class="col-md-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Tìm theo tên, chức vụ hoặc SĐT..."
+      [(ngModel)]="searchText"
+    />
+  </div>
+</div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>Chức vụ</th>
+            <th>SĐT</th>
+            <th class="text-end">Lương</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (emp of filteredEmployees; track emp.id) {
+            <tr>
+              <td class="fw-semibold">{{ emp.name }}</td>
+              <td>
+              <span class="badge bg-info text-dark">{{ emp.role }}</span>
+              </td>
+              <td>{{ emp.phone }}</td>
+              <td class="text-end">{{ emp.salary | number:'1.0-0' }} đ</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="edit(emp)">Sửa</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(emp.id)">Xóa</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">Không tìm thấy nhân viên nào.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
